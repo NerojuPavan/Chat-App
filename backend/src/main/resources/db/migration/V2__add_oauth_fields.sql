@@ -1,0 +1,8 @@
+ALTER TABLE users ADD COLUMN IF NOT EXISTS auth_provider VARCHAR(20) NOT NULL DEFAULT 'LOCAL';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS provider_id VARCHAR(255);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(512);
+ALTER TABLE users ALTER COLUMN password DROP NOT NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_provider
+    ON users (auth_provider, provider_id)
+    WHERE provider_id IS NOT NULL;
